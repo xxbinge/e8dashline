@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg"
+    android:focusable="true"
+    android:focusableInTouchMode="true">
+
+    <!-- 顶部三个文字按钮：paddingTop 设为 80dp -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingTop="80dp"
+        android:paddingBottom="8dp">
+
+        <!-- 1. 常用列表：靠右对齐（靠近所有应用） -->
+        <TextView
+            android:id="@+id/btnFrequent"
+            android:layout_width="0dp"
+            android:layout_height="75dp"
+            android:layout_weight="1"
+            android:gravity="center|end"
+            android:paddingEnd="24dp"
+            android:text="@string/frequent"
+            android:textColor="@color/text_primary"
+            android:textSize="31sp"
+            android:textStyle="bold"
+            android:background="?attr/selectableItemBackground" />
+
+        <!-- 2. 所有应用：居中对齐 -->
+        <TextView
+            android:id="@+id/btnAllApps"
+            android:layout_width="0dp"
+            android:layout_height="75dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="@string/all_apps"
+            android:textColor="@color/text_secondary"
+            android:textSize="31sp"
+            android:background="?attr/selectableItemBackground" />
+
+        <!-- 3. 设置：靠左对齐（靠近所有应用），可以调整 paddingStart 往右挪 -->
+        <TextView
+            android:id="@+id/btnSettings"
+            android:layout_width="0dp"
+            android:layout_height="75dp"
+            android:layout_weight="1"
+            android:gravity="center|start"
+            android:paddingStart="24dp"
+            android:text="@string/tab_settings"
+            android:textColor="@color/text_secondary"
+            android:textSize="31sp"
+            android:background="?attr/selectableItemBackground" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/frequentGrid"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingTop="8dp"
+            android:paddingBottom="16dp"
+            android:paddingEnd="32dp"
+            android:scrollbars="vertical" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/appGrid"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingTop="8dp"
+            android:paddingBottom="16dp"
+            android:paddingEnd="32dp"
+            android:scrollbars="vertical"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/emptyState"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="@string/no_apps"
+            android:textColor="@color/text_secondary"
+            android:textSize="18sp"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>
