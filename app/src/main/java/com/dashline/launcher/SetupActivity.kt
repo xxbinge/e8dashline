@@ -23,9 +23,17 @@ class SetupActivity : BaseActivity() {
         binding.chooseNavRow.setOnClickListener {
             AppPickerActivity.start(this, Prefs.ROLE_NAV, REQ_NAV)
         }
-        // 删除了 chooseMediaRow 的点击事件
+
+        // 👇 新增：系统应用开关的点击绑定
+        binding.chooseSystemAppsRow.setOnClickListener {
+            val newState = !prefs.showSystemApps
+            prefs.showSystemApps = newState
+            binding.switchSystemApps.isChecked = newState
+        }
+        // 初始化开关状态
+        binding.switchSystemApps.isChecked = prefs.showSystemApps
+
         binding.locationRow.setOnClickListener { grantLocation() }
-        // 删除了 mediaAccessRow 的点击事件
 
         binding.doneButton.setOnClickListener {
             prefs.setupDone = true
@@ -86,8 +94,9 @@ class SetupActivity : BaseActivity() {
         binding.navValue.text =
             AppRepository.labelFor(this, prefs.navApp) ?: getString(R.string.not_set)
 
-        // 删除了 mediaValue 和 mediaAccessValue 的刷新逻辑
         binding.locationValue.text = accessLabel(Permissions.hasLocation(this))
+        // 确保每次刷新时，开关状态都与 Prefs 同步
+        binding.switchSystemApps.isChecked = prefs.showSystemApps
     }
 
     private fun accessLabel(granted: Boolean): String =

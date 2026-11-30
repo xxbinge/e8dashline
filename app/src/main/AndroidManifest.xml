@@ -2,18 +2,25 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <!--  android:sharedUserId="android.uid.system">   -->    <!--银河E8需要uid1000启用这条并使用platform.x509.pem和platform.pk8签名-->
-    <!--
-      QUERY_ALL_PACKAGES lets us enumerate every installed app so the drawer can
-      list them. Required on Android 11+ (API 30) because of package visibility.
-      Note: Google Play restricts this permission, but cheap head units almost
-      never ship the Play Store, so sideloading is the norm here.
-    -->
+
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
-
-    <!-- 定位权限（如果 Setup 里仍然保留定位引导，则保留，否则可删） -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <!-- 👇 缺失的最关键核心权限（ALauncher 就是靠这个） -->
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.DELETE" />
+            <data android:scheme="package" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.UNINSTALL_PACKAGE" />
+            <data android:scheme="package" />
+        </intent>
+    </queries>
 
     <application
         android:name=".App"
@@ -33,14 +40,10 @@
             android:theme="@style/Theme.RadioLauncher">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
-                <!-- 注释掉 HOME + DEFAULT，使本 App 不再作为 Home 键候选桌面；需要恢复桌面功能时取消下面两行注释即可 -->
-                <!-- <category android:name="android.intent.category.HOME" /> -->
-                <!-- <category android:name="android.intent.category.DEFAULT" /> -->
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
-        <!-- screenOrientation="landscape": 车机默认横屏，应用列表固定横屏显示 -->
         <activity
             android:name=".AppDrawerActivity"
             android:exported="false"
