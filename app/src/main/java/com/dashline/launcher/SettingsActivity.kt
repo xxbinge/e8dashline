@@ -2,6 +2,7 @@ package com.dashline.launcher
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import com.dashline.launcher.databinding.ActivitySettingsBinding
 
@@ -21,8 +22,11 @@ class SettingsActivity : BaseActivity() {
         setContentView(binding.root)
         prefs = Prefs(this)
 
-        binding.header.pageTitle.setText(R.string.settings_title)
-        bindPageNav(binding.header.navBack, binding.header.navHome)
+        // 👇 核心修复：不再用 binding.header.pageTitle，而是直接根据 ID 查找
+        findViewById<TextView>(R.id.pageTitle)?.text = getString(R.string.settings_title)
+
+        // 返回按钮同理
+        findViewById<android.view.View>(R.id.navBack)?.setOnClickListener { onBackPressed() }
 
         binding.rowLanguage.setOnClickListener { showLanguageDialog() }
         binding.rowPhone.setOnClickListener { AppPickerActivity.start(this, Prefs.ROLE_PHONE, 1) }
@@ -30,6 +34,7 @@ class SettingsActivity : BaseActivity() {
         binding.rowRadio.setOnClickListener { AppPickerActivity.start(this, Prefs.ROLE_RADIO, 3) }
         binding.rowMedia.setOnClickListener { AppPickerActivity.start(this, Prefs.ROLE_MEDIA, 5) }
         binding.rowCarPlay.setOnClickListener { AppPickerActivity.start(this, Prefs.ROLE_CARPLAY, 7) }
+
         binding.rowLocationAccess.setOnClickListener {
             when {
                 Permissions.hasLocation(this) -> Unit
@@ -37,17 +42,20 @@ class SettingsActivity : BaseActivity() {
                 else -> Permissions.requestLocation(this, REQ_LOCATION)
             }
         }
+
         binding.rowKeepOn.setOnClickListener {
             prefs.keepScreenOn = !prefs.keepScreenOn
             refresh()
         }
+
         binding.rowDefaultLauncher.setOnClickListener { DefaultLauncher.request(this, REQ_DEFAULT_LAUNCHER) }
+
         binding.rowResetHidden.setOnClickListener {
             prefs.clearHiddenApps()
             refresh()
         }
 
-        // 👇 新增：开关点击逻辑
+        // 系统应用开关点击逻辑
         binding.rowShowSystemApps.setOnClickListener {
             val newState = !prefs.showSystemApps
             prefs.showSystemApps = newState
@@ -91,8 +99,6 @@ class SettingsActivity : BaseActivity() {
         val hidden = prefs.hiddenApps.size
         binding.resetHiddenValue.text = resources.getQuantityString(R.plurals.hidden_count, hidden, hidden)
         binding.versionValue.text = getString(R.string.settings_version_value, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE)
-
-        // 👇 刷新时同步开关状态
         binding.switchSystemApps.isChecked = prefs.showSystemApps
     }
 

@@ -22,13 +22,12 @@ class AppPickerActivity : BaseActivity() {
 
         val role = intent.getStringExtra(EXTRA_ROLE) ?: Prefs.ROLE_PHONE
         binding.header.pageTitle.text = titleForRole(role)
-        bindPageNav(binding.header.navBack, binding.header.navHome)
+        // 👇 这里只传一个参数
+        bindPageNav(binding.header.navBack)
 
         val prefs = Prefs(this)
         val apps = AppRepository.loadLaunchableApps(this)
         val adapter = AppAdapter(apps, onClick = { app ->
-            // The icon, not just the app: picking a dialer's Phone icon must not
-            // open its Contacts icon later.
             prefs.setForRole(role, app.target)
             setResult(RESULT_OK, Intent().apply {
                 putExtra(EXTRA_PACKAGE, app.target)

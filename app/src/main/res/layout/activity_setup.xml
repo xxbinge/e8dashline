@@ -13,10 +13,7 @@
         android:paddingEnd="32dp"
         android:paddingBottom="32dp">
 
-        <!-- 👇 最顶层加一个实打实的空白 View，强制把内容往下顶 80dp -->
-        <View
-            android:layout_width="match_parent"
-            android:layout_height="80dp" />
+        <!-- 👇 删掉了那个 80dp 的空白 View -->
 
         <TextView
             android:layout_width="wrap_content"

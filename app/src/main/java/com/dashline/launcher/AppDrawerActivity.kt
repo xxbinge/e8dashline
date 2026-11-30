@@ -8,10 +8,14 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.content.pm.ApplicationInfo
+import android.graphics.Color
 import android.graphics.Typeface
 import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import android.view.ViewGroup
+import android.widget.LinearLayout
+import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
@@ -105,6 +109,7 @@ class AppDrawerActivity : BaseActivity() {
         } else { reload() }
     }
 
+    /** 👇 超大自定义弹窗，不透明背景 */
     private fun showAppMenu(app: AppInfo) {
         val options = mutableListOf<String>()
 
@@ -123,32 +128,79 @@ class AppDrawerActivity : BaseActivity() {
 
         if (options.isEmpty()) return
 
-        AlertDialog.Builder(this)
-            .setTitle(app.label)
-            .setItems(options.toTypedArray()) { _, which ->
-                when (options[which]) {
-                    "从常用中移除" -> {
+        // 创建一个自适应的 Dialog
+        val dialog = AlertDialog.Builder(this).create()
+
+        // 用代码动态构建一个超大号的布局
+        val layout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(80, 80, 80, 80) // 四周留白
+            // 整个弹窗的背景改成深灰黑色，不透明度 90%
+            setBackgroundColor(Color.parseColor("#E6222222"))
+        }
+
+        // 大标题
+        val titleView = TextView(this).apply {
+            text = app.label
+            textSize = 34f // 标题字号
+            setTextColor(Color.WHITE)
+            setPadding(0, 0, 0, 60)
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            )
+        }
+        layout.addView(titleView)
+
+        // 循环添加超大选项按钮
+        for (option in options) {
+            val button = TextView(this).apply {
+                text = option
+                textSize = 30f // 选项字体加大
+                setTextColor(Color.WHITE)
+                setPadding(40, 50, 40, 50) // 按钮上下内边距加大
+                // 按钮背景改为更深的深蓝灰，不透明
+                setBackgroundColor(Color.parseColor("#FF333B44"))
+                setOnClickListener {
+                    dialog.dismiss()
+                    if (option == "从常用中移除") {
                         prefs.removeUsage(app.target)
                         reload()
                         applyPage()
-                    }
-                    "卸载应用" -> {
+                    } else if (option == "卸载应用") {
                         uninstallApp(app)
                     }
                 }
             }
-            .show()
+
+            // 给按钮加外边距，隔开一点
+            val params = LinearLayout.LayoutParams(
+                LinearLayout.LayoutParams.MATCH_PARENT,
+                LinearLayout.LayoutParams.WRAP_CONTENT
+            ).apply { setMargins(0, 15, 0, 15) }
+
+            layout.addView(button, params)
+        }
+
+        dialog.setView(layout)
+
+        // 强制弹窗宽度占屏幕的 80%
+        dialog.window?.setLayout(
+            (resources.displayMetrics.widthPixels * 0.8f).toInt(),
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        )
+
+        // 去掉系统自带的小背景，让弹窗卡片呈现圆角
+        dialog.window?.setBackgroundDrawableResource(R.drawable.card_dark)
+
+        dialog.show()
     }
 
-    /**
-     * 👇 原生 AOSP 标准写法
-     */
     private fun uninstallApp(app: AppInfo) {
-        val intent = Intent(Intent.ACTION_DELETE,
-            Uri.fromParts("package", app.packageName, null))
-            .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS)
-
         try {
+            val intent = Intent(Intent.ACTION_DELETE,
+                Uri.fromParts("package", app.packageName, null))
+                .setFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_EXCLUDE_FROM_RECENTS)
             startActivity(intent)
         } catch (e: Exception) {
             Toast.makeText(this, "无法调起卸载界面", Toast.LENGTH_SHORT).show()

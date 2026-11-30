@@ -8,17 +8,16 @@
     android:focusable="true"
     android:focusableInTouchMode="true">
 
-    <!-- 顶部三个文字按钮：paddingTop 设为 80dp -->
+    <!-- 👇 去掉了 paddingTop="80dp"，由 BaseActivity 自动计算 -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
-        android:paddingTop="80dp"
+        android:paddingTop="8dp"
         android:paddingBottom="8dp">
 
-        <!-- 1. 常用列表：靠右对齐（靠近所有应用） -->
         <TextView
             android:id="@+id/btnFrequent"
             android:layout_width="0dp"
@@ -32,7 +31,6 @@
             android:textStyle="bold"
             android:background="?attr/selectableItemBackground" />
 
-        <!-- 2. 所有应用：居中对齐 -->
         <TextView
             android:id="@+id/btnAllApps"
             android:layout_width="0dp"
@@ -44,7 +42,6 @@
             android:textSize="31sp"
             android:background="?attr/selectableItemBackground" />
 
-        <!-- 3. 设置：靠左对齐（靠近所有应用），可以调整 paddingStart 往右挪 -->
         <TextView
             android:id="@+id/btnSettings"
             android:layout_width="0dp"
