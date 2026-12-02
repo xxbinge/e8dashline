@@ -24,9 +24,11 @@ abstract class BaseActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        // 窗口透明，显示系统壁纸
+        // 1. 设置透明壁纸
         window.setBackgroundDrawableResource(android.R.color.transparent)
         window.addFlags(WindowManager.LayoutParams.FLAG_SHOW_WALLPAPER)
+
+        // 2. 让状态栏和导航栏透明
         window.statusBarColor = android.graphics.Color.TRANSPARENT
         window.navigationBarColor = android.graphics.Color.TRANSPARENT
 
@@ -44,7 +46,9 @@ abstract class BaseActivity : AppCompatActivity() {
     }
 
     private fun setupSystemBars() {
-        WindowCompat.setDecorFitsSystemWindows(window, false)
+        // 👇 核心修改：设为 true！让系统帮我们处理安全区，只有设为 true 系统才会正常吐出高度
+        WindowCompat.setDecorFitsSystemWindows(window, true)
+
         WindowCompat.getInsetsController(window, window.decorView).apply {
             show(WindowInsetsCompat.Type.systemBars())
             systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_BARS_BY_SWIPE
@@ -54,32 +58,15 @@ abstract class BaseActivity : AppCompatActivity() {
     override fun setContentView(view: View) {
         super.setContentView(view)
         view.background = null
-        applyWindowInsets(view)
+        // 去掉手动 Padding，完全靠系统自动处理
     }
 
     override fun setContentView(layoutResID: Int) {
         super.setContentView(layoutResID)
         val root = findViewById<View>(android.R.id.content)
         root.background = null
-        applyWindowInsets(root)
     }
 
-    private fun applyWindowInsets(view: View) {
-        ViewCompat.setOnApplyWindowInsetsListener(view) { v, insets ->
-            // 只保留顶部状态栏避让，底部彻底交给 XML 控制
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            val topInset = if (systemBars.top > 0) {
-                systemBars.top
-            } else {
-                (80 * resources.displayMetrics.density).toInt()
-            }
-
-            v.setPadding(v.paddingLeft, topInset, v.paddingRight, 0)
-            insets
-        }
-    }
-
-    /** 👇 改为只接收一个返回按钮参数 */
     protected fun bindPageNav(backButton: View) {
         backButton.setOnClickListener { onBackPressed() }
     }

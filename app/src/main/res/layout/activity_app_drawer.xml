@@ -8,23 +8,22 @@
     android:focusable="true"
     android:focusableInTouchMode="true">
 
-    <!-- 👇 去掉了 paddingTop="80dp"，由 BaseActivity 自动计算 -->
+    <!-- 顶部容器：固定高度，按钮撑满，绝对齐平 -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="85dp"
         android:orientation="horizontal"
         android:paddingStart="16dp"
         android:paddingEnd="16dp"
-        android:paddingTop="8dp"
-        android:paddingBottom="8dp">
+        android:paddingTop="5dp"
+        android:paddingBottom="5dp">
 
         <TextView
             android:id="@+id/btnFrequent"
             android:layout_width="0dp"
-            android:layout_height="75dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:gravity="center|end"
-            android:paddingEnd="24dp"
+            android:gravity="center"
             android:text="@string/frequent"
             android:textColor="@color/text_primary"
             android:textSize="31sp"
@@ -34,7 +33,7 @@
         <TextView
             android:id="@+id/btnAllApps"
             android:layout_width="0dp"
-            android:layout_height="75dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center"
             android:text="@string/all_apps"
@@ -45,10 +44,9 @@
         <TextView
             android:id="@+id/btnSettings"
             android:layout_width="0dp"
-            android:layout_height="75dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:gravity="center|start"
-            android:paddingStart="24dp"
+            android:gravity="center"
             android:text="@string/tab_settings"
             android:textColor="@color/text_secondary"
             android:textSize="31sp"
@@ -60,13 +58,13 @@
         android:layout_height="0dp"
         android:layout_weight="1">
 
+        <!-- 👇 底部去掉了 100dp，完全由 BaseActivity 动态避让 -->
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/frequentGrid"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
             android:paddingTop="8dp"
-            android:paddingBottom="16dp"
             android:paddingEnd="32dp"
             android:scrollbars="vertical" />
 
@@ -76,7 +74,6 @@
             android:layout_height="match_parent"
             android:clipToPadding="false"
             android:paddingTop="8dp"
-            android:paddingBottom="16dp"
             android:paddingEnd="32dp"
             android:scrollbars="vertical"
             android:visibility="gone" />
