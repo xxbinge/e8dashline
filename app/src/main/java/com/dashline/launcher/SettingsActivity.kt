@@ -3,6 +3,7 @@ package com.dashline.launcher
 import android.content.Intent
 import android.os.Bundle
 import android.widget.TextView
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.dashline.launcher.databinding.ActivitySettingsBinding
 
@@ -22,10 +23,7 @@ class SettingsActivity : BaseActivity() {
         setContentView(binding.root)
         prefs = Prefs(this)
 
-        // 👇 核心修复：不再用 binding.header.pageTitle，而是直接根据 ID 查找
         findViewById<TextView>(R.id.pageTitle)?.text = getString(R.string.settings_title)
-
-        // 返回按钮同理
         findViewById<android.view.View>(R.id.navBack)?.setOnClickListener { onBackPressed() }
 
         binding.rowLanguage.setOnClickListener { showLanguageDialog() }
@@ -55,13 +53,55 @@ class SettingsActivity : BaseActivity() {
             refresh()
         }
 
-        // 系统应用开关点击逻辑
         binding.rowShowSystemApps.setOnClickListener {
             val newState = !prefs.showSystemApps
             prefs.showSystemApps = newState
             binding.switchSystemApps.isChecked = newState
         }
         binding.switchSystemApps.isChecked = prefs.showSystemApps
+
+        // ===== ADB =====
+        binding.rowEnableDebugPage.setOnClickListener {
+            if (!AdbHelperClient.isInstalled(this)) {
+                Toast.makeText(this, "未安装 ADB Helper", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            val on = AdbHelperClient.isDebugPageOn(this)
+            if (on) {
+                AdbHelperClient.disableDebugPage(this)
+                Toast.makeText(this, "已关闭隐藏调试选项", Toast.LENGTH_SHORT).show()
+            } else {
+                AdbHelperClient.enableDebugPage(this)
+                Toast.makeText(this, "已开启隐藏调试选项", Toast.LENGTH_SHORT).show()
+                AdbHelperClient.openEngineerMode(this)
+            }
+            binding.root.postDelayed({ refresh() }, 300)
+        }
+
+        binding.rowEnableAdb.setOnClickListener {
+            if (!AdbHelperClient.isInstalled(this)) {
+                Toast.makeText(this, "未安装 ADB Helper", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
+            val on = AdbHelperClient.isAdbOn(this)
+            if (on) {
+                // 关闭 ADB 会断开 USB adb，二次确认
+                AlertDialog.Builder(this)
+                    .setTitle("关闭 ADB")
+                    .setMessage("关闭后会断开 USB ADB 连接，且没有无线 ADB 可恢复。确定要关闭吗？")
+                    .setPositiveButton("关闭") { _, _ ->
+                        AdbHelperClient.disableAdb(this)
+                        Toast.makeText(this, "已关闭 ADB", Toast.LENGTH_SHORT).show()
+                        binding.root.postDelayed({ refresh() }, 300)
+                    }
+                    .setNegativeButton("取消", null)
+                    .show()
+            } else {
+                AdbHelperClient.enableAdb(this)
+                Toast.makeText(this, "已开启 ADB，请插 USB 线", Toast.LENGTH_SHORT).show()
+                binding.root.postDelayed({ refresh() }, 300)
+            }
+        }
 
         refresh()
     }
@@ -100,6 +140,10 @@ class SettingsActivity : BaseActivity() {
         binding.resetHiddenValue.text = resources.getQuantityString(R.plurals.hidden_count, hidden, hidden)
         binding.versionValue.text = getString(R.string.settings_version_value, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE)
         binding.switchSystemApps.isChecked = prefs.showSystemApps
+
+        // ===== ADB 状态 =====
+        binding.switchDebugPage.isChecked = AdbHelperClient.isDebugPageOn(this)
+        binding.switchAdb.isChecked = AdbHelperClient.isAdbOn(this)
     }
 
     private fun label(pkg: String?): String = AppRepository.labelFor(this, pkg) ?: getString(R.string.not_set)

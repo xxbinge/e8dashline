@@ -8,7 +8,6 @@
         android:id="@+id/header"
         layout="@layout/view_page_header" />
 
-    <!-- 👇 去掉了底部的 100dp，完全由 BaseActivity 动态接管 -->
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="0dp"
@@ -94,6 +93,40 @@
                 <LinearLayout android:id="@+id/rowDefaultLauncher" style="@style/SettingsRow">
                     <TextView style="@style/SettingsRowTitle" android:text="@string/settings_default_launcher" />
                     <TextView android:id="@+id/defaultLauncherValue" style="@style/SettingsRowValue" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- ===== ADB ===== -->
+            <TextView style="@style/SettingsSection" android:text="ADB" />
+
+            <LinearLayout style="@style/SettingsGroup">
+
+                <LinearLayout android:id="@+id/rowEnableDebugPage" style="@style/SettingsRow">
+                    <TextView style="@style/SettingsRowTitle" android:text="隐藏调试选项" />
+                    <Switch
+                        android:id="@+id/switchDebugPage"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:scaleX="2.5"
+                        android:scaleY="2.5"
+                        android:layout_marginEnd="40dp"
+                        android:clickable="false"
+                        android:focusable="false" />
+                </LinearLayout>
+
+                <View style="@style/SettingsDivider" />
+
+                <LinearLayout android:id="@+id/rowEnableAdb" style="@style/SettingsRow">
+                    <TextView style="@style/SettingsRowTitle" android:text="ADB" />
+                    <Switch
+                        android:id="@+id/switchAdb"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:scaleX="2.5"
+                        android:scaleY="2.5"
+                        android:layout_marginEnd="40dp"
+                        android:clickable="false"
+                        android:focusable="false" />
                 </LinearLayout>
             </LinearLayout>
 
