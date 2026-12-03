@@ -1,4 +1,4 @@
-package com.dashline.launcher
+package com.e8dashline.e171
 
 import android.content.ComponentName
 import android.content.Context

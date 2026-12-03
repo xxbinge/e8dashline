@@ -1,7 +1,7 @@
 // Copyright (C) 2026 Metehan Kaygısız
 // SPDX-License-Identifier: GPL-3.0-only
 
-package com.dashline.launcher
+package com.e8dashline.e171
 
 import android.Manifest
 import android.app.Activity

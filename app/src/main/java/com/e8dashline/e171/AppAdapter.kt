@@ -1,7 +1,7 @@
 // Copyright (C) 2026 Metehan Kaygısız
 // SPDX-License-Identifier: GPL-3.0-only
 
-package com.dashline.launcher
+package com.e8dashline.e171
 
 import android.graphics.Bitmap
 import android.graphics.Canvas
@@ -14,7 +14,7 @@ import android.graphics.drawable.Drawable
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
-import com.dashline.launcher.databinding.ItemAppBinding
+import com.e8dashline.e171.databinding.ItemAppBinding
 
 class AppAdapter(
     private var apps: List<AppInfo>,

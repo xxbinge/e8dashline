@@ -1,10 +1,10 @@
-package com.dashline.launcher
+package com.e8dashline.e171
 
 import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import androidx.recyclerview.widget.GridLayoutManager
-import com.dashline.launcher.databinding.ActivityAppPickerBinding
+import com.e8dashline.e171.databinding.ActivityAppPickerBinding
 
 /**
  * Full-screen app chooser for a given "role" (phone / nav / radio / bluetooth).

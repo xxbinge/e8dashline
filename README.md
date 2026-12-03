@@ -256,7 +256,7 @@ After installing, press the unit's Home button and choose this launcher, then
 select "Always". To reset the default while developing:
 
 ```bash
-adb shell cmd package set-home-activity com.dashline.launcher/.HomeActivity
+adb shell cmd package set-home-activity com.e8dashline.e171/.HomeActivity
 ```
 
 ---

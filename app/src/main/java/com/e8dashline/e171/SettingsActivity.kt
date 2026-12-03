@@ -1,11 +1,11 @@
-package com.dashline.launcher
+package com.e8dashline.e171
 
 import android.content.Intent
 import android.os.Bundle
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
-import com.dashline.launcher.databinding.ActivitySettingsBinding
+import com.e8dashline.e171.databinding.ActivitySettingsBinding
 
 class SettingsActivity : BaseActivity() {
 

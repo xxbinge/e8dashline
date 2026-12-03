@@ -1,9 +1,9 @@
-package com.dashline.launcher
+package com.e8dashline.e171
 
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AlertDialog
-import com.dashline.launcher.databinding.ActivitySetupBinding
+import com.e8dashline.e171.databinding.ActivitySetupBinding
 
 class SetupActivity : BaseActivity() {
 

@@ -1,7 +1,7 @@
 // Copyright (C) 2026 Metehan Kaygısız
 // SPDX-License-Identifier: GPL-3.0-only
 
-package com.dashline.launcher
+package com.e8dashline.e171
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -20,7 +20,7 @@ import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.GridLayoutManager
-import com.dashline.launcher.databinding.ActivityAppDrawerBinding
+import com.e8dashline.e171.databinding.ActivityAppDrawerBinding
 
 /** 顶部三个文字按钮：常用列表 / 所有应用 / 设置。 */
 class AppDrawerActivity : BaseActivity() {

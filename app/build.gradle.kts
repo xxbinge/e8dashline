@@ -26,16 +26,16 @@ val hasReleaseSigning = releaseStoreFile != null && releaseStorePassword != null
 
 // Release builds get their version from the git tag (see .github/workflows/release.yml);
 // local builds fall back to these defaults.
-val appVersionName = (project.findProperty("appVersionName") as String?) ?: "0.1.1git add ."
+val appVersionName = (project.findProperty("appVersionName") as String?) ?: "0.1.2"
 val appVersionCode = (project.findProperty("appVersionCode") as String?)?.toIntOrNull() ?:1
 
 android {
-    namespace = "com.dashline.launcher"
+    namespace = "com.e8dashline.e171"
     // Google Play requires targeting API 35 now and API 36 from 31 Aug 2026.
     compileSdk = 36
 
     defaultConfig {
-        applicationId = "com.dashline.launcher"
+        applicationId = "com.e8dashline.e171"
         // Per-flavour minSdk below. A low minSdk doesn't conflict with a high
         // targetSdk — the app still installs on old devices.
         minSdk = 19
