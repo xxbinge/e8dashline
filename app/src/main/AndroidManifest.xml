@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
-    <!--  android:sharedUserId="android.uid.system">   -->    <!--银河E8需要uid1000启用这条并使用platform.x509.pem和platform.pk8签名-->
+    xmlns:tools="http://schemas.android.com/tools"
+    android:sharedUserId="android.uid.system">      <!--银河E8需要uid1000启用这条并使用platform.x509.pem和platform.pk8签名-->
 
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
