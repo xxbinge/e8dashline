@@ -1,7 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:sharedUserId="android.uid.system">      <!--银河E8需要uid1000启用这条并使用platform.x509.pem和platform.pk8签名-->
+    android:sharedUserId="android.uid.system"
+    android:sharedUserMaxSdkVersion="32">      <!--银河E8需要uid1000启用这条并使用platform.x509.pem和platform.pk8签名-->
 
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
@@ -9,6 +10,13 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 
     <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
+    <!-- 新增：吉利应用商店 Provider 权限 -->
+    <uses-permission android:name="com.geely.appstore.APPSTORE_PROVIDER" />
+
+    <!-- 新增：重启原厂桌面所需 -->
+    <uses-permission android:name="android.permission.FORCE_STOP_PACKAGES" />
+    <uses-permission android:name="android.permission.KILL_BACKGROUND_PROCESSES" />
 
     <queries>
         <intent>

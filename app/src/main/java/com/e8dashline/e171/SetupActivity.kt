@@ -2,13 +2,16 @@ package com.e8dashline.e171
 
 import android.content.Intent
 import android.os.Bundle
+import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.e8dashline.e171.databinding.ActivitySetupBinding
+import java.util.concurrent.atomic.AtomicBoolean
 
 class SetupActivity : BaseActivity() {
 
     private lateinit var binding: ActivitySetupBinding
     private lateinit var prefs: Prefs
+    private val whitelistBusy = AtomicBoolean(false)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -24,24 +27,57 @@ class SetupActivity : BaseActivity() {
             AppPickerActivity.start(this, Prefs.ROLE_NAV, REQ_NAV)
         }
 
-        // 👇 新增：系统应用开关的点击绑定
         binding.chooseSystemAppsRow.setOnClickListener {
             val newState = !prefs.showSystemApps
             prefs.showSystemApps = newState
             binding.switchSystemApps.isChecked = newState
         }
-        // 初始化开关状态
         binding.switchSystemApps.isChecked = prefs.showSystemApps
+
+        // 欢迎页默认启用登记
+        binding.switchWhitelist.isChecked = true
+
+        binding.chooseWhitelistRow.setOnClickListener {
+            if (!whitelistBusy.compareAndSet(false, true)) return@setOnClickListener
+            val targetChecked = !binding.switchWhitelist.isChecked
+            Thread {
+                val ok = if (targetChecked) {
+                    GeelyWhitelistManager.registerToDesktop(this, packageName)
+                } else {
+                    GeelyWhitelistManager.unregisterFromDesktop(this, packageName)
+                }
+                runOnUiThread {
+                    whitelistBusy.set(false)
+                    if (ok) {
+                        binding.switchWhitelist.isChecked = targetChecked
+                        Toast.makeText(
+                            this,
+                            if (targetChecked) "已登记，请重启桌面" else "已从目录移除",
+                            Toast.LENGTH_SHORT
+                        ).show()
+                    } else {
+                        Toast.makeText(this, "操作失败，查看 logcat", Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }.start()
+        }
 
         binding.locationRow.setOnClickListener { grantLocation() }
 
         binding.doneButton.setOnClickListener {
             prefs.setupDone = true
-            if (!DefaultLauncher.isDefault(this)) {
-                DefaultLauncher.request(this, REQ_DEFAULT)
-            } else {
-                goHome()
+            if (!whitelistBusy.compareAndSet(false, true)) {
+                proceedAfterDone()
+                return@setOnClickListener
             }
+            Thread {
+                GeelyWhitelistManager.registerToDesktop(this, packageName)
+                GeelyWhitelistManager.restartLauncher(this)
+                runOnUiThread {
+                    whitelistBusy.set(false)
+                    proceedAfterDone()
+                }
+            }.start()
         }
 
         if (savedInstanceState == null && !prefs.askedLocation && !Permissions.hasLocation(this)) {
@@ -49,7 +85,42 @@ class SetupActivity : BaseActivity() {
             Permissions.requestLocation(this, REQ_LOCATION)
         }
 
-        refresh()
+        autoRegisterWhitelist()
+        refreshLight()
+    }
+
+    private fun proceedAfterDone() {
+        if (!DefaultLauncher.isDefault(this)) {
+            DefaultLauncher.request(this, REQ_DEFAULT)
+        } else {
+            goHome()
+        }
+    }
+
+    private fun autoRegisterWhitelist() {
+        if (!whitelistBusy.compareAndSet(false, true)) return
+        Thread {
+            try {
+                if (!GeelyWhitelistManager.isRegistered(this, packageName)) {
+                    GeelyWhitelistManager.registerToDesktop(this, packageName)
+                }
+                val registered = GeelyWhitelistManager.isRegistered(this, packageName)
+                runOnUiThread { binding.switchWhitelist.isChecked = registered }
+            } finally {
+                whitelistBusy.set(false)
+            }
+        }.start()
+    }
+
+    private fun refreshLight() {
+        binding.languageValue.text = LocaleManager.displayName(this, prefs.language)
+        binding.phoneValue.text =
+            AppRepository.labelFor(this, prefs.phoneApp) ?: getString(R.string.not_set)
+        binding.navValue.text =
+            AppRepository.labelFor(this, prefs.navApp) ?: getString(R.string.not_set)
+        binding.locationValue.text = accessLabel(Permissions.hasLocation(this))
+        binding.switchSystemApps.isChecked = prefs.showSystemApps
+        binding.switchWhitelist.isChecked = true
     }
 
     private fun grantLocation() {
@@ -66,12 +137,12 @@ class SetupActivity : BaseActivity() {
         grantResults: IntArray
     ) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
-        refresh()
+        refreshLight()
     }
 
     override fun onResume() {
         super.onResume()
-        refresh()
+        refreshLight()
     }
 
     private fun showLanguageDialog() {
@@ -87,24 +158,12 @@ class SetupActivity : BaseActivity() {
             .show()
     }
 
-    private fun refresh() {
-        binding.languageValue.text = LocaleManager.displayName(this, prefs.language)
-        binding.phoneValue.text =
-            AppRepository.labelFor(this, prefs.phoneApp) ?: getString(R.string.not_set)
-        binding.navValue.text =
-            AppRepository.labelFor(this, prefs.navApp) ?: getString(R.string.not_set)
-
-        binding.locationValue.text = accessLabel(Permissions.hasLocation(this))
-        // 确保每次刷新时，开关状态都与 Prefs 同步
-        binding.switchSystemApps.isChecked = prefs.showSystemApps
-    }
-
     private fun accessLabel(granted: Boolean): String =
         getString(if (granted) R.string.access_granted else R.string.access_needed)
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         super.onActivityResult(requestCode, resultCode, data)
-        if (requestCode == REQ_DEFAULT) goHome() else refresh()
+        if (requestCode == REQ_DEFAULT) goHome() else refreshLight()
     }
 
     override fun onBackPressed() { /* no-op */ }

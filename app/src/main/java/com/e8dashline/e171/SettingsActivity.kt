@@ -85,7 +85,6 @@ class SettingsActivity : BaseActivity() {
             }
             val on = AdbHelperClient.isAdbOn(this)
             if (on) {
-                // 关闭 ADB 会断开 USB adb，二次确认
                 AlertDialog.Builder(this)
                     .setTitle("关闭 ADB")
                     .setMessage("关闭后会断开 USB ADB 连接，且没有无线 ADB 可恢复。确定要关闭吗？")
@@ -101,6 +100,30 @@ class SettingsActivity : BaseActivity() {
                 Toast.makeText(this, "已开启 ADB，请插 USB 线", Toast.LENGTH_SHORT).show()
                 binding.root.postDelayed({ refresh() }, 300)
             }
+        }
+
+        // ===== 原厂桌面白名单 =====
+        binding.rowDesktopWhitelist.setOnClickListener {
+            Thread {
+                val ok = GeelyWhitelistManager.registerToDesktop(this, packageName)
+                runOnUiThread {
+                    Toast.makeText(
+                        this,
+                        if (ok) "已登记，请重启原厂桌面" else "写入失败，查看 logcat",
+                        Toast.LENGTH_SHORT
+                    ).show()
+                    refresh()
+                }
+            }.start()
+        }
+
+        binding.rowRestartLauncher.setOnClickListener {
+            Thread {
+                GeelyWhitelistManager.restartLauncher(this)
+                runOnUiThread {
+                    Toast.makeText(this, "已发送重启原厂桌面指令", Toast.LENGTH_SHORT).show()
+                }
+            }.start()
         }
 
         refresh()
@@ -144,6 +167,10 @@ class SettingsActivity : BaseActivity() {
         // ===== ADB 状态 =====
         binding.switchDebugPage.isChecked = AdbHelperClient.isDebugPageOn(this)
         binding.switchAdb.isChecked = AdbHelperClient.isAdbOn(this)
+
+        // ===== 原厂桌面白名单状态 =====
+        val registered = GeelyWhitelistManager.isRegistered(this, packageName)
+        binding.desktopWhitelistValue.text = if (registered) "已登记" else "未登记"
     }
 
     private fun label(pkg: String?): String = AppRepository.labelFor(this, pkg) ?: getString(R.string.not_set)

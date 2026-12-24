@@ -25,14 +25,11 @@
             <TextView style="@style/SettingsSection" android:text="@string/section_general" />
 
             <LinearLayout style="@style/SettingsGroup">
-
                 <LinearLayout android:id="@+id/rowLanguage" style="@style/SettingsRow">
                     <TextView style="@style/SettingsRowTitle" android:text="@string/settings_language" />
                     <TextView android:id="@+id/languageValue" style="@style/SettingsRowValue" />
                 </LinearLayout>
-
                 <View style="@style/SettingsDivider" />
-
                 <LinearLayout android:id="@+id/rowKeepOn" style="@style/SettingsRow">
                     <TextView style="@style/SettingsRowTitle" android:text="@string/settings_keep_on" />
                     <TextView android:id="@+id/keepOnValue" style="@style/SettingsRowValue" />
@@ -41,37 +38,27 @@
 
             <!-- ===== Default apps ===== -->
             <TextView style="@style/SettingsSection" android:text="@string/section_apps" />
-
             <LinearLayout style="@style/SettingsGroup">
-
                 <LinearLayout android:id="@+id/rowPhone" style="@style/SettingsRow">
                     <TextView style="@style/SettingsRowTitle" android:text="@string/settings_phone_app" />
                     <TextView android:id="@+id/phoneValue" style="@style/SettingsRowValue" />
                 </LinearLayout>
-
                 <View style="@style/SettingsDivider" />
-
                 <LinearLayout android:id="@+id/rowNav" style="@style/SettingsRow">
                     <TextView style="@style/SettingsRowTitle" android:text="@string/settings_nav_app" />
                     <TextView android:id="@+id/navValue" style="@style/SettingsRowValue" />
                 </LinearLayout>
-
                 <View style="@style/SettingsDivider" />
-
                 <LinearLayout android:id="@+id/rowRadio" style="@style/SettingsRow">
                     <TextView style="@style/SettingsRowTitle" android:text="@string/settings_radio_app" />
                     <TextView android:id="@+id/radioValue" style="@style/SettingsRowValue" />
                 </LinearLayout>
-
                 <View style="@style/SettingsDivider" />
-
                 <LinearLayout android:id="@+id/rowMedia" style="@style/SettingsRow">
                     <TextView style="@style/SettingsRowTitle" android:text="@string/settings_media_app" />
                     <TextView android:id="@+id/mediaValue" style="@style/SettingsRowValue" />
                 </LinearLayout>
-
                 <View style="@style/SettingsDivider" />
-
                 <LinearLayout android:id="@+id/rowCarPlay" style="@style/SettingsRow">
                     <TextView style="@style/SettingsRowTitle" android:text="@string/settings_carplay_app" />
                     <TextView android:id="@+id/carPlayValue" style="@style/SettingsRowValue" />
@@ -80,16 +67,12 @@
 
             <!-- ===== Permissions ===== -->
             <TextView style="@style/SettingsSection" android:text="@string/section_access" />
-
             <LinearLayout style="@style/SettingsGroup">
-
                 <LinearLayout android:id="@+id/rowLocationAccess" style="@style/SettingsRow">
                     <TextView style="@style/SettingsRowTitle" android:text="@string/settings_location_access" />
                     <TextView android:id="@+id/locationAccessValue" style="@style/SettingsRowValue" />
                 </LinearLayout>
-
                 <View style="@style/SettingsDivider" />
-
                 <LinearLayout android:id="@+id/rowDefaultLauncher" style="@style/SettingsRow">
                     <TextView style="@style/SettingsRowTitle" android:text="@string/settings_default_launcher" />
                     <TextView android:id="@+id/defaultLauncherValue" style="@style/SettingsRowValue" />
@@ -98,9 +81,7 @@
 
             <!-- ===== ADB ===== -->
             <TextView style="@style/SettingsSection" android:text="ADB" />
-
             <LinearLayout style="@style/SettingsGroup">
-
                 <LinearLayout android:id="@+id/rowEnableDebugPage" style="@style/SettingsRow">
                     <TextView style="@style/SettingsRowTitle" android:text="隐藏调试选项" />
                     <Switch
@@ -113,9 +94,7 @@
                         android:clickable="false"
                         android:focusable="false" />
                 </LinearLayout>
-
                 <View style="@style/SettingsDivider" />
-
                 <LinearLayout android:id="@+id/rowEnableAdb" style="@style/SettingsRow">
                     <TextView style="@style/SettingsRowTitle" android:text="ADB" />
                     <Switch
@@ -132,16 +111,12 @@
 
             <!-- ===== App drawer ===== -->
             <TextView style="@style/SettingsSection" android:text="@string/section_drawer" />
-
             <LinearLayout style="@style/SettingsGroup">
                 <LinearLayout android:id="@+id/rowResetHidden" style="@style/SettingsRow">
                     <TextView style="@style/SettingsRowTitle" android:text="@string/settings_reset_hidden" />
                     <TextView android:id="@+id/resetHiddenValue" style="@style/SettingsRowValue" />
                 </LinearLayout>
-
                 <View style="@style/SettingsDivider" />
-
-                <!-- 显示系统应用开关 -->
                 <LinearLayout android:id="@+id/rowShowSystemApps" style="@style/SettingsRow">
                     <TextView style="@style/SettingsRowTitle" android:text="显示系统应用" />
                     <Switch
@@ -156,9 +131,22 @@
                 </LinearLayout>
             </LinearLayout>
 
+            <!-- ===== 原厂桌面白名单 ===== -->
+            <TextView style="@style/SettingsSection" android:text="原厂桌面白名单" />
+            <LinearLayout style="@style/SettingsGroup">
+                <LinearLayout android:id="@+id/rowDesktopWhitelist" style="@style/SettingsRow">
+                    <TextView style="@style/SettingsRowTitle" android:text="登记到原厂桌面" />
+                    <TextView android:id="@+id/desktopWhitelistValue" style="@style/SettingsRowValue" />
+                </LinearLayout>
+                <View style="@style/SettingsDivider" />
+                <LinearLayout android:id="@+id/rowRestartLauncher" style="@style/SettingsRow">
+                    <TextView style="@style/SettingsRowTitle" android:text="重启原厂桌面" />
+                    <TextView android:id="@+id/restartLauncherValue" style="@style/SettingsRowValue" />
+                </LinearLayout>
+            </LinearLayout>
+
             <!-- ===== About ===== -->
             <TextView style="@style/SettingsSection" android:text="@string/section_about" />
-
             <LinearLayout style="@style/SettingsGroup">
                 <LinearLayout android:id="@+id/rowVersion" style="@style/SettingsRow">
                     <TextView style="@style/SettingsRowTitle" android:text="@string/settings_version" />
