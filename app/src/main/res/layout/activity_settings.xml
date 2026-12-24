@@ -23,7 +23,6 @@
 
             <!-- ===== General ===== -->
             <TextView style="@style/SettingsSection" android:text="@string/section_general" />
-
             <LinearLayout style="@style/SettingsGroup">
                 <LinearLayout android:id="@+id/rowLanguage" style="@style/SettingsRow">
                     <TextView style="@style/SettingsRowTitle" android:text="@string/settings_language" />
@@ -142,6 +141,19 @@
                 <LinearLayout android:id="@+id/rowRestartLauncher" style="@style/SettingsRow">
                     <TextView style="@style/SettingsRowTitle" android:text="重启原厂桌面" />
                     <TextView android:id="@+id/restartLauncherValue" style="@style/SettingsRowValue" />
+                </LinearLayout>
+                <View style="@style/SettingsDivider" />
+                <LinearLayout android:id="@+id/rowMaintenanceMode" style="@style/SettingsRow">
+                    <TextView style="@style/SettingsRowTitle" android:text="保养模式" />
+                    <Switch
+                        android:id="@+id/switchMaintenanceMode"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:scaleX="2.5"
+                        android:scaleY="2.5"
+                        android:layout_marginEnd="40dp"
+                        android:clickable="false"
+                        android:focusable="false" />
                 </LinearLayout>
             </LinearLayout>
 

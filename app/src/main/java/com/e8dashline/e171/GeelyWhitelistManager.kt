@@ -116,6 +116,18 @@ object GeelyWhitelistManager {
         }
     }
 
+    /** 保养模式：清除本应用白名单 */
+    fun enterMaintenance(context: Context, packageName: String): Boolean =
+        unregisterFromDesktop(context, packageName)
+
+    /** 退出保养：恢复本应用白名单 */
+    fun exitMaintenance(context: Context, packageName: String): Boolean =
+        registerToDesktop(context, packageName)
+
+    /** 重启后恢复本应用入口 */
+    fun restoreSelfAfterReboot(context: Context, packageName: String): Boolean =
+        registerToDesktop(context, packageName)
+
     fun restartLauncher(context: Context): Boolean {
         val pm = context.packageManager
         val intent = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME)

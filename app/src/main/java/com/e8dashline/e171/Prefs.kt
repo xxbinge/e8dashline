@@ -45,10 +45,24 @@ class Prefs(context: Context) {
         get() = sp.getBoolean(KEY_KEEP_ON, true)
         set(v) = sp.edit().putBoolean(KEY_KEEP_ON, v).apply()
 
-    // 👇 新增：控制是否显示系统应用的开关（默认关闭）
     var showSystemApps: Boolean
         get() = sp.getBoolean("show_system_apps", false)
         set(v) = sp.edit().putBoolean("show_system_apps", v).apply()
+
+    // ===== 保养模式 =====
+    var maintenanceMode: Boolean
+        get() = sp.getBoolean(KEY_MAINTENANCE_MODE, false)
+        set(v) = sp.edit().putBoolean(KEY_MAINTENANCE_MODE, v).apply()
+
+    var maintenanceBootId: String
+        get() = sp.getString(KEY_MAINTENANCE_BOOT_ID, "") ?: ""
+        set(v) = sp.edit().putString(KEY_MAINTENANCE_BOOT_ID, v).apply()
+
+    fun currentBootId(): String = try {
+        java.io.File("/proc/sys/kernel/random/boot_id").readText().trim()
+    } catch (e: Exception) {
+        ""
+    }
 
     val hiddenApps: Set<String>
         get() = HashSet(sp.getStringSet(KEY_HIDDEN, emptySet()) ?: emptySet())
@@ -58,7 +72,6 @@ class Prefs(context: Context) {
 
     fun clearHiddenApps() = sp.edit().remove(KEY_HIDDEN).apply()
 
-    // 常用记录
     fun recordUsage(target: String) {
         val current = sp.getStringSet(KEY_USAGE, emptySet())?.toMutableList() ?: mutableListOf()
         current.remove(target)
@@ -110,6 +123,8 @@ class Prefs(context: Context) {
         private const val KEY_LANGUAGE = "language"
         private const val KEY_ASKED_LOCATION = "asked_location"
         private const val KEY_USAGE = "usage_list"
+        private const val KEY_MAINTENANCE_MODE = "maint_active"
+        private const val KEY_MAINTENANCE_BOOT_ID = "maint_boot_id"
 
         const val ROLE_PHONE = "phone"
         const val ROLE_NAV = "nav"

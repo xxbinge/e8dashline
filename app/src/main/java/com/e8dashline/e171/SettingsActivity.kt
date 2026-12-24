@@ -1,7 +1,11 @@
 package com.e8dashline.e171
 
 import android.content.Intent
+import android.graphics.Typeface
 import android.os.Bundle
+import android.view.Gravity
+import android.view.ViewGroup
+import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
@@ -126,7 +130,60 @@ class SettingsActivity : BaseActivity() {
             }.start()
         }
 
+        // ===== 保养模式 =====
+        binding.rowMaintenanceMode.setOnClickListener {
+            if (prefs.maintenanceMode) {
+                Thread {
+                    GeelyWhitelistManager.exitMaintenance(this, packageName)
+                    GeelyWhitelistManager.restartLauncher(this)
+                    runOnUiThread {
+                        prefs.maintenanceMode = false
+                        prefs.maintenanceBootId = ""
+                        refresh()
+                        Toast.makeText(this, "保养模式已关闭，已恢复桌面入口", Toast.LENGTH_SHORT).show()
+                    }
+                }.start()
+                return@setOnClickListener
+            }
+
+            // 开启前先弹确认窗（加大 UI）
+            showMaintenanceConfirmDialog()
+        }
+
         refresh()
+    }
+
+    private fun showMaintenanceConfirmDialog() {
+        val dialog = AlertDialog.Builder(this)
+            .setTitle("开启保养模式")
+            .setMessage("打开保养模式本应用图标将从车机原厂桌面隐藏，长按语音+OK按键重启两次可自动恢复。")
+            .setPositiveButton("开启") { _, _ ->
+                Thread {
+                    GeelyWhitelistManager.enterMaintenance(this, packageName)
+                    GeelyWhitelistManager.restartLauncher(this)
+                    runOnUiThread {
+                        prefs.maintenanceMode = true
+                        prefs.maintenanceBootId = prefs.currentBootId()
+                        refresh()
+                        Toast.makeText(this, "保养模式已开启", Toast.LENGTH_SHORT).show()
+                    }
+                }.start()
+            }
+            .setNegativeButton("取消", null)
+            .create()
+
+        dialog.show()
+
+        // 放大标题、正文、按钮文字
+        dialog.findViewById<TextView>(android.R.id.message)?.let {
+            it.textSize = 22f
+            it.setLineSpacing(0f, 1.25f)
+        }
+        dialog.findViewById<TextView>(androidx.appcompat.R.id.alertTitle)?.let {
+            it.textSize = 26f
+        }
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.textSize = 22f
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.textSize = 22f
     }
 
     override fun onResume() {
@@ -164,13 +221,17 @@ class SettingsActivity : BaseActivity() {
         binding.versionValue.text = getString(R.string.settings_version_value, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE)
         binding.switchSystemApps.isChecked = prefs.showSystemApps
 
-        // ===== ADB 状态 =====
         binding.switchDebugPage.isChecked = AdbHelperClient.isDebugPageOn(this)
         binding.switchAdb.isChecked = AdbHelperClient.isAdbOn(this)
 
-        // ===== 原厂桌面白名单状态 =====
+        binding.switchMaintenanceMode.isChecked = prefs.maintenanceMode
+
         val registered = GeelyWhitelistManager.isRegistered(this, packageName)
-        binding.desktopWhitelistValue.text = if (registered) "已登记" else "未登记"
+        binding.desktopWhitelistValue.text = when {
+            prefs.maintenanceMode -> "保养模式已清除"
+            registered -> "已登记"
+            else -> "未登记"
+        }
     }
 
     private fun label(pkg: String?): String = AppRepository.labelFor(this, pkg) ?: getString(R.string.not_set)
